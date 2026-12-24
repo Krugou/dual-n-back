@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c1d1f" />
+    <meta name="description" content="A distraction-free Dual N-Back working-memory trainer." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Dual N-Back</title>
+  </head>
+  <body data-screen="setup">
+    <header>
+      <h1>Dual N-Back</h1>
+      <p id="status" role="status"></p>
+      <div class="tools">
+        <button id="pause" type="button"><span data-i18n="pause"></span> <kbd>Esc</kbd></button>
+        <button id="mute" type="button"><span id="mute-label"></span> <kbd>M</kbd></button>
+        <div class="languages" role="group" data-i18n-label="language">
+          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-language="fi" lang="fi" aria-label="Suomi">FI</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="setup" class="split">
+        <form id="settings">
+          <div class="intro">
+            <p id="intro"></p>
+            <p class="keys">
+              <span><kbd>A</kbd> <span data-i18n="introPosition"></span></span>
+              <span><kbd>L</kbd> <span data-i18n="introAudio"></span></span>
+            </p>
+          </div>
+          <div id="fields"></div>
+          <button class="primary" type="submit"><span data-i18n="start"></span> <kbd data-i18n="space"></kbd></button>
+        </form>
+        <div class="history" data-history></div>
+      </section>
+
+      <section id="play" hidden>
+        <button class="pad" id="pad-position" type="button">
+          <span class="pad-key" aria-hidden="true">A</span>
+          <span class="pad-name" data-i18n="positionMatch"></span>
+          <span class="pad-result"></span>
+        </button>
+        <div class="stage">
+          <div id="grid" role="img" data-i18n-label="gridLabel"></div>
+        </div>
+        <button class="pad" id="pad-audio" type="button">
+          <span class="pad-key" aria-hidden="true">L</span>
+          <span class="pad-name" data-i18n="audioMatch"></span>
+          <span class="pad-result"></span>
+          <span class="pad-letter" id="letter"></span>
+          <span class="pad-note" id="audio-note"></span>
+        </button>
+        <div id="paused" role="dialog" aria-labelledby="paused-title" hidden>
+          <h2 id="paused-title" data-i18n="paused"></h2>
+          <p data-i18n="pausedHint"></p>
+          <button class="primary" id="resume" type="button"><span data-i18n="resume"></span> <kbd data-i18n="space"></kbd></button>
+          <button id="quit" type="button"><span data-i18n="quit"></span> <kbd>Q</kbd></button>
+        </div>
+      </section>
+
+      <section id="summary" class="split" hidden>
+        <div class="result">
+          <h2 id="summary-title" tabindex="-1" data-i18n="session"></h2>
+          <p class="score"><strong id="score"></strong> <span id="score-level"></span></p>
+          <p id="verdict"></p>
+          <table id="breakdown"></table>
+          <div class="actions">
+            <button class="primary" id="again" type="button"><span data-i18n="again"></span> <kbd data-i18n="space"></kbd></button>
+            <button id="to-settings" type="button"><span data-i18n="settings"></span> <kbd>Esc</kbd></button>
+          </div>
+        </div>
+        <div class="history" data-history></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
